@@ -1,0 +1,21 @@
+name: Release
+
+# Push a tag such as v1.0.1, and this builds whynotfound.pyz and publishes it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check that the tag matches the version in the code
+        run: test "v$(python3 -c 'import whynotfound; print(whynotfound.__version__)')" = "$GITHUB_REF_NAME"
+      - run: python3 -c "from whynotfound.helper import pack; pack('whynotfound', 'whynotfound.pyz')"
+      - run: gh release create "$GITHUB_REF_NAME" whynotfound.pyz --title "WhyNotFound ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
