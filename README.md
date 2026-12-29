@@ -6,6 +6,8 @@ By [Harikant Sharma](https://harikantsharmag.github.io/). Free, open source, no 
 
 [**Try it in your browser**](https://harikantsharmag.github.io/whynotfound/) · [Use it](#use-it) · [What it finds](#what-it-finds) · [How it works](#how-it-works)
 
+[![A baggage hall: the pink suitcase is on a belt that is not on the list](web/link-preview.png)](https://harikantsharmag.github.io/whynotfound/)
+
 [![Tests](https://github.com/Harikantsharmag/whynotfound/actions/workflows/ci.yml/badge.svg)](https://github.com/Harikantsharmag/whynotfound/actions/workflows/ci.yml)
 
 ```console
@@ -156,11 +158,15 @@ python3 -m pip install pytest
 python3 -m pytest
 ```
 
+The website is built by [`web/src/build.py`](web/src/build.py). The answers in its demo are printed by the real tool.
+
 The tests build a pretend computer in a temporary folder, with real Python environments, and run on Linux, macOS and Windows.
 
 ### Add a cause
 
 Did it get something wrong, or miss a reason? [Open an issue](https://github.com/Harikantsharmag/whynotfound/issues/new) with the error message and what the real reason was. That is the most useful thing you can send. New install folders go in `places.py`, and new error messages go in `errors.py`.
+
+Longer guides, with a check and a fix for every reason: [command not found](https://harikantsharmag.github.io/whynotfound/command-not-found/), [No module named](https://harikantsharmag.github.io/whynotfound/no-module-named/), [Cannot find module](https://harikantsharmag.github.io/whynotfound/cannot-find-module/).
 
 ## What it can't do
 

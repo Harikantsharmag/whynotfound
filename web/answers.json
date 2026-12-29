@@ -1,0 +1,495 @@
+[
+ {
+  "error": "zsh: command not found: pytest",
+  "bags": [
+   [
+    "/usr/bin",
+    "no"
+   ],
+   [
+    "/usr/local/bin",
+    "no"
+   ],
+   [
+    "/opt/homebrew/bin",
+    "no"
+   ],
+   [
+    "~/.local/bin",
+    "hit"
+   ]
+  ],
+  "checks": [
+   [
+    "Folders on your PATH",
+    "not there",
+    "no"
+   ],
+   [
+    "Folders where installers put things",
+    "~/.local/bin",
+    "hit"
+   ],
+   [
+    "Your shell’s settings file",
+    "no line for it",
+    "no"
+   ]
+  ],
+  "answer": {
+   "name": "pytest",
+   "kind": "command",
+   "status": "lost",
+   "code": "not-on-path",
+   "headline": "It is installed, but your terminal isn't looking there.",
+   "why": "Your terminal only looks in a list of folders called the PATH. pytest is in a folder that isn't on that list.",
+   "steps": [
+    "echo 'export PATH=\"$PATH:$HOME/.local/bin\"' >> ~/.zshrc",
+    "source ~/.zshrc"
+   ],
+   "step_note": "Add that folder to the list",
+   "places": [
+    {
+     "label": "found here (pip or pipx)",
+     "path": "~/.local/bin/pytest"
+    }
+   ],
+   "prevent": "Nothing to remember. This fixes every program in that folder, now and later."
+  }
+ },
+ {
+  "error": "ModuleNotFoundError: No module named 'requests'",
+  "bags": [
+   [
+    "Python 3.13",
+    "no"
+   ],
+   [
+    "Python 3.9",
+    "no"
+   ],
+   [
+    ".venv",
+    "no"
+   ],
+   [
+    "Python 3.11",
+    "hit"
+   ]
+  ],
+  "checks": [
+   [
+    "The Python you use",
+    "not there",
+    "no"
+   ],
+   [
+    "Every other Python here",
+    "Python 3.11",
+    "hit"
+   ],
+   [
+    "Files with the same name",
+    "none",
+    "yes"
+   ]
+  ],
+  "answer": {
+   "name": "requests",
+   "kind": "Python package",
+   "status": "lost",
+   "code": "other-python",
+   "headline": "It is installed, but in a different Python.",
+   "why": "Each Python keeps its own packages and can't see the others'. Yours is 3.13.1. The package is in 3.11.9.",
+   "steps": [
+    "python3 -m pip install requests"
+   ],
+   "step_note": "Install it for the Python you use",
+   "places": [
+    {
+     "label": "you are using",
+     "path": "/opt/homebrew/bin/python3  (Python 3.13.1)"
+    },
+    {
+     "label": "it is in",
+     "path": "/usr/local/bin/python3.11  (Python 3.11.9)"
+    }
+   ],
+   "prevent": "Type \"python3 -m pip install\" instead of \"pip install\". Then the package always lands in the right Python."
+  }
+ },
+ {
+  "error": "Error: Cannot find module 'express'",
+  "bags": [
+   [
+    "project",
+    "no"
+   ],
+   [
+    "folder above",
+    "no"
+   ],
+   [
+    "global",
+    "no"
+   ],
+   [
+    "package.json",
+    "hit"
+   ]
+  ],
+  "checks": [
+   [
+    "node_modules, here and above",
+    "not there",
+    "no"
+   ],
+   [
+    "The list in package.json",
+    "it’s on the list",
+    "hit"
+   ],
+   [
+    "Which installer you use",
+    "npm",
+    "yes"
+   ]
+  ],
+  "answer": {
+   "name": "express",
+   "kind": "Node package",
+   "status": "lost",
+   "code": "not-installed-yet",
+   "headline": "Your project asks for it, but nobody has installed it yet.",
+   "why": "package.json is only a shopping list. The packages arrive when you run the installer. This is normal after you copy or clone a project.",
+   "steps": [
+    "npm install"
+   ],
+   "step_note": "Install everything on the list",
+   "places": [
+    {
+     "label": "on the list",
+     "path": "~/project/package.json"
+    }
+   ],
+   "prevent": "Do this after each git clone, and after a git pull that changes package.json."
+  }
+ },
+ {
+  "error": "ModuleNotFoundError: No module named 'cv2'",
+  "bags": [
+   [
+    "Python 3.13",
+    "no"
+   ],
+   [
+    "Python 3.11",
+    "no"
+   ],
+   [
+    "Python 3.9",
+    "no"
+   ],
+   [
+    "name list",
+    "hit"
+   ]
+  ],
+  "checks": [
+   [
+    "The Python you use",
+    "not there",
+    "no"
+   ],
+   [
+    "Every other Python here",
+    "not there",
+    "no"
+   ],
+   [
+    "Names that differ",
+    "opencv-python",
+    "hit"
+   ]
+  ],
+  "answer": {
+   "name": "cv2",
+   "kind": "Python package",
+   "status": "missing",
+   "code": "different-name",
+   "headline": "It isn't installed. Its install name is opencv-python.",
+   "why": "You import cv2, but the package is called opencv-python.",
+   "steps": [
+    "python3 -m pip install opencv-python"
+   ],
+   "step_note": "Install it for the Python you use",
+   "places": [
+    {
+     "label": "your Python",
+     "path": "/opt/homebrew/bin/python3  (Python 3.13.1)"
+    }
+   ],
+   "prevent": ""
+  }
+ },
+ {
+  "error": "zsh: command not found: python",
+  "bags": [
+   [
+    "/usr/bin",
+    "no"
+   ],
+   [
+    "/usr/local/bin",
+    "no"
+   ],
+   [
+    "/opt/homebrew/bin",
+    "hit"
+   ],
+   [
+    "~/.local/bin",
+    "no"
+   ]
+  ],
+  "checks": [
+   [
+    "Folders on your PATH",
+    "not there",
+    "no"
+   ],
+   [
+    "Other names for it",
+    "python3",
+    "hit"
+   ]
+  ],
+  "answer": {
+   "name": "python",
+   "kind": "command",
+   "status": "lost",
+   "code": "other-name",
+   "headline": "On this computer it is called python3.",
+   "why": "Many systems only install the name with a 3, because plain python used to mean Python 2.",
+   "steps": [
+    "python3 --version"
+   ],
+   "step_note": "Use this name instead",
+   "places": [
+    {
+     "label": "use this one",
+     "path": "/opt/homebrew/bin/python3"
+    }
+   ],
+   "prevent": ""
+  }
+ },
+ {
+  "error": "zsh: command not found: vite",
+  "bags": [
+   [
+    "/usr/bin",
+    "no"
+   ],
+   [
+    "/usr/local/bin",
+    "no"
+   ],
+   [
+    "/opt/homebrew/bin",
+    "no"
+   ],
+   [
+    "this project",
+    "hit"
+   ]
+  ],
+  "checks": [
+   [
+    "Folders on your PATH",
+    "not there",
+    "no"
+   ],
+   [
+    "Inside this project",
+    "node_modules",
+    "hit"
+   ]
+  ],
+  "answer": {
+   "name": "vite",
+   "kind": "command",
+   "status": "lost",
+   "code": "in-project",
+   "headline": "It is installed, but only inside this project.",
+   "why": "It belongs to this project's Node packages, and terminals don't look in there by themselves.",
+   "steps": [
+    "npx vite"
+   ],
+   "step_note": "Start it with npx, which looks inside the project",
+   "places": [
+    {
+     "label": "this project's Node packages",
+     "path": "~/project/node_modules/.bin"
+    }
+   ],
+   "prevent": "Or add it to \"scripts\" in package.json. npm finds it there by itself."
+  }
+ },
+ {
+  "error": "zsh: command not found: gti",
+  "bags": [
+   [
+    "/usr/bin",
+    "no"
+   ],
+   [
+    "/usr/local/bin",
+    "no"
+   ],
+   [
+    "/opt/homebrew/bin",
+    "no"
+   ],
+   [
+    "near misses",
+    "hit"
+   ]
+  ],
+  "checks": [
+   [
+    "Folders on your PATH",
+    "not there",
+    "no"
+   ],
+   [
+    "Folders where installers put things",
+    "not there",
+    "no"
+   ],
+   [
+    "Names that look alike",
+    "git",
+    "hit"
+   ]
+  ],
+  "answer": {
+   "name": "gti",
+   "kind": "command",
+   "status": "missing",
+   "code": "typing-mistake",
+   "headline": "There is no gti. Did you mean git?",
+   "why": "Nothing with that exact name is installed, but the names above are.",
+   "steps": [
+    "git"
+   ],
+   "step_note": "Try this",
+   "places": [],
+   "prevent": ""
+  }
+ },
+ {
+  "error": "ModuleNotFoundError: No module named 'distutils'",
+  "bags": [
+   [
+    "Python 3.13",
+    "no"
+   ],
+   [
+    "Python 3.11",
+    "no"
+   ],
+   [
+    "Python 3.9",
+    "no"
+   ],
+   [
+    "history",
+    "hit"
+   ]
+  ],
+  "checks": [
+   [
+    "The Python you use",
+    "not there",
+    "no"
+   ],
+   [
+    "Modules that Python removed",
+    "gone in 3.12",
+    "hit"
+   ]
+  ],
+  "answer": {
+   "name": "distutils",
+   "kind": "Python package",
+   "status": "missing",
+   "code": "removed-from-python",
+   "headline": "It isn't lost. Python 3.12 removed it.",
+   "why": "You run Python 3.13. Older versions included distutils, so older code expects it.",
+   "steps": [],
+   "step_note": "Use this instead: setuptools (python3 -m pip install setuptools)",
+   "places": [
+    {
+     "label": "your Python",
+     "path": "/opt/homebrew/bin/python3  (Python 3.13.1)"
+    }
+   ],
+   "prevent": ""
+  }
+ },
+ {
+  "error": "Module not found: Error: Can't resolve './src/header'",
+  "bags": [
+   [
+    "./src/header.js",
+    "no"
+   ],
+   [
+    "./src/header.jsx",
+    "no"
+   ],
+   [
+    "./src/header.ts",
+    "no"
+   ],
+   [
+    "Header.jsx",
+    "hit"
+   ]
+  ],
+  "checks": [
+   [
+    "The exact file",
+    "not there",
+    "no"
+   ],
+   [
+    "The same name in capitals",
+    "Header.jsx",
+    "hit"
+   ]
+  ],
+  "answer": {
+   "name": "./src/header",
+   "kind": "file",
+   "status": "lost",
+   "code": "capital-letters",
+   "headline": "The capital letters don't match.",
+   "why": "Windows and macOS don't mind, but Linux does. That is why code can work on your computer and fail on the server.",
+   "steps": [],
+   "step_note": "Copy the exact spelling of the file name",
+   "places": [
+    {
+     "label": "you asked for",
+     "path": "header"
+    },
+    {
+     "label": "the file is",
+     "path": "Header.jsx"
+    }
+   ],
+   "prevent": ""
+  }
+ }
+]
