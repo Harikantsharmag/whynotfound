@@ -1,4 +1,7 @@
-"""Check the whole setup, to catch the problem before it happens."""
+"""Check the whole setup, to catch the problem before it happens.
+
+WhyNotFound, by Harikant Sharma.
+"""
 
 import os
 from dataclasses import dataclass

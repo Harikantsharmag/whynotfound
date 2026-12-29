@@ -2,6 +2,8 @@
 
 The usual cause: the computer has several Pythons, and each one keeps its own
 packages. The package went into one of them, and your code runs in another.
+
+WhyNotFound, by Harikant Sharma.
 """
 from __future__ import annotations
 

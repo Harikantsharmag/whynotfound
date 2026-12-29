@@ -2,6 +2,8 @@
 
 A program can be installed perfectly and still be "not found", because it landed
 in one of these folders and the folder isn't on the PATH.
+
+WhyNotFound, by Harikant Sharma.
 """
 
 import glob

@@ -1,4 +1,7 @@
-"""What WhyNotFound found out, in one shape that every part of the tool shares."""
+"""What WhyNotFound found out, in one shape that every part of the tool shares.
+
+WhyNotFound, by Harikant Sharma.
+"""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field

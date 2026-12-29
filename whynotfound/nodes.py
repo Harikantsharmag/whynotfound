@@ -1,4 +1,7 @@
-"""Find out why Node.js says "Cannot find module ..."."""
+"""Find out why Node.js says "Cannot find module ...".
+
+WhyNotFound, by Harikant Sharma.
+"""
 
 import json
 import os

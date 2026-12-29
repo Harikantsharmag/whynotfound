@@ -2,6 +2,8 @@
 
 All the other files ask this one instead of reading the system directly. That is
 also what makes the tests possible: they hand in a pretend computer.
+
+WhyNotFound, by Harikant Sharma.
 """
 
 import os

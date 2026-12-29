@@ -1,4 +1,7 @@
-"""Lets you start WhyNotFound with: python3 -m whynotfound"""
+"""Lets you start WhyNotFound with: python3 -m whynotfound
+
+WhyNotFound, by Harikant Sharma.
+"""
 
 import sys
 

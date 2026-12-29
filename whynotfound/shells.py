@@ -2,6 +2,8 @@
 
 A "shell" is the program that reads what you type in a terminal. Each one reads
 its own settings file when a new terminal opens, and that file sets the PATH.
+
+WhyNotFound, by Harikant Sharma.
 """
 
 import os

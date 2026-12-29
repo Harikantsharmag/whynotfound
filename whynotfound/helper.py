@@ -6,6 +6,8 @@ WhyNotFound in two cases:
 1. You type a command that doesn't exist.
 2. A Python or Node script stops with an error. The helper then reads the file's
    imports (it never runs your script again) and speaks up only if one is missing.
+
+WhyNotFound, by Harikant Sharma.
 """
 
 import os

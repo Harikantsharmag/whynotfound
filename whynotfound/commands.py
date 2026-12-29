@@ -1,4 +1,7 @@
-"""Find out why a command isn't found."""
+"""Find out why a command isn't found.
+
+WhyNotFound, by Harikant Sharma.
+"""
 
 import difflib
 import os

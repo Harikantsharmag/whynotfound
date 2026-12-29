@@ -3,6 +3,8 @@
 WhyNotFound changes two things only: your PATH, and the "may run" mark on a file.
 It never installs packages by itself, because a wrong guess could install a
 copycat package. For those it shows the command and lets you decide.
+
+WhyNotFound, by Harikant Sharma.
 """
 
 import json

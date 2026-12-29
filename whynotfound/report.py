@@ -1,4 +1,7 @@
-"""Print answers in the terminal."""
+"""Print answers in the terminal.
+
+WhyNotFound, by Harikant Sharma.
+"""
 
 import os
 import sys

@@ -1,4 +1,7 @@
-"""What happens when you type "whynotfound"."""
+"""What happens when you type "whynotfound".
+
+WhyNotFound, by Harikant Sharma.
+"""
 
 import argparse
 import json

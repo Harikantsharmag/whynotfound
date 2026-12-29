@@ -1,4 +1,7 @@
-"""Small lists of facts: names that differ, and modules that were removed from Python."""
+"""Small lists of facts: names that differ, and modules that were removed from Python.
+
+WhyNotFound, by Harikant Sharma.
+"""
 
 # What you type after "import" -> what you type after "pip install".
 PIP_NAMES = {

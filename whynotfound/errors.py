@@ -4,6 +4,8 @@
 ('command', 'node')
 >>> read_error("ModuleNotFoundError: No module named 'cv2'")
 ('python', 'cv2')
+
+WhyNotFound, by Harikant Sharma.
 """
 
 import re

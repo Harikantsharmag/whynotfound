@@ -176,7 +176,7 @@ Longer guides, with a check and a fix for every reason: [command not found](http
 
 ## Who made it
 
-**Harikant Sharma** set the goal, chose the direction and approved the design. He studies Information Systems Engineering at Humber in Toronto.
+**Harikant Sharma** created WhyNotFound to end a problem that developers still have. He studies Information Systems Engineering at Humber in Toronto.
 
 [Portfolio](https://harikantsharmag.github.io/) · [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/) · [GitHub](https://github.com/Harikantsharmag)
 
