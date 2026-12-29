@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whynotfound"
+description = "Fix 'command not found', 'No module named' and 'Cannot find module': finds where the program went, explains why in plain English, and repairs your PATH."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+authors = [{ name = "Harikant Sharma", email = "harikantsharma.g@gmail.com" }]
+keywords = [
+    "command not found", "modulenotfounderror", "no module named", "cannot find module",
+    "path", "pip", "python", "nodejs", "developer tools", "troubleshooting", "cli",
+]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Debuggers",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://harikantsharmag.github.io/whynotfound/"
+Source = "https://github.com/Harikantsharmag/whynotfound"
+Issues = "https://github.com/Harikantsharmag/whynotfound/issues"
+Author = "https://harikantsharmag.github.io/"
+
+[project.scripts]
+whynotfound = "whynotfound.cli:main"
+
+[tool.setuptools]
+packages = ["whynotfound"]
+
+[tool.setuptools.dynamic]
+version = { attr = "whynotfound.__version__" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["UP006", "UP035", "UP045"]
