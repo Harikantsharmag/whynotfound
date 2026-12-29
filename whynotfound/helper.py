@@ -60,6 +60,11 @@ _whynotfound_after() {
   local result=$? line number
   read -r number line <<<"$(HISTTIMEFORMAT= history 1)"
   if [[ $number != "$_whynotfound_number" ]]; then
+    # Macs come with bash 3, which has no command_not_found_handle. Look at the line instead.
+    if (( result == 127 && BASH_VERSINFO[0] < 4 )) && [[ -n $_whynotfound_number ]] &&
+       ! type "${line%%[[:space:]]*}" >/dev/null 2>&1; then
+      _whynotfound --helper-command "${line%%[[:space:]]*}"
+    fi
     if (( result != 0 && result != 127 && result < 129 )) &&
        [[ -n $_whynotfound_number && $line =~ ^(python|node|py\ ) ]]; then
       _whynotfound --helper-after "$line"
