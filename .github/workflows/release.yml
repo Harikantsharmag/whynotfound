@@ -16,6 +16,10 @@ jobs:
       - name: Check that the tag matches the version in the code
         run: test "v$(python3 -c 'import whynotfound; print(whynotfound.__version__)')" = "$GITHUB_REF_NAME"
       - run: python3 -c "from whynotfound.helper import pack; pack('whynotfound', 'whynotfound.pyz')"
-      - run: gh release create "$GITHUB_REF_NAME" whynotfound.pyz --title "WhyNotFound ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+      - name: Publish it, or add the file to a release that was made by hand
+        run: |
+          gh release view "$GITHUB_REF_NAME" ||
+            gh release create "$GITHUB_REF_NAME" --title "WhyNotFound ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+          gh release upload "$GITHUB_REF_NAME" whynotfound.pyz --clobber
         env:
           GH_TOKEN: ${{ github.token }}
