@@ -19,7 +19,7 @@ import causes  # noqa: E402
 
 SITE = "https://harikantsharmag.github.io/whynotfound/"
 CODE = "https://github.com/Harikantsharmag/whynotfound"
-CSS_VERSION = 1
+CSS_VERSION = 2
 
 LOGO = ('<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 16L18 3h22v38H4Z" fill="#FF4F9A"/>'
         '<path d="M16 24q0-7 7-7t7 6q0 4-5 6-2 1-2 3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'

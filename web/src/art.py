@@ -219,7 +219,7 @@ def hall():
             s += dog(*iso.p(W - .1, y + D + .25), .66) + stanchions(iso, y + D + .85, -.6, W + .8, 6)
         if i == 1:
             s += person(*iso.p(5.5, y + D + .5), 1.12)
-    return (f'<svg viewBox="0 0 1440 900" class="hall" data-u="{U}" role="img" aria-label="A baggage hall with four numbered belts. '
+    return (f'<svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid" class="hall" data-u="{U}" role="img" aria-label="A baggage hall with four numbered belts. '
             'A traveller waits at empty belt 2. A pink suitcase goes round on belt 4, behind a rope, and a search dog has found it.">'
             f'{s}</svg>')
 
