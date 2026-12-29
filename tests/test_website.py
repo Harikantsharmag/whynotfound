@@ -51,7 +51,8 @@ def test_links_lead_somewhere(path):
         elif not link.startswith(("http", "data:")):
             target = os.path.join(folder, re.split(r"[?#]", link)[0])
             assert os.path.exists(target), link
-    for block in re.findall(r'<script type="application/[^"]*json"[^>]*>(.+?)</script>', page, re.S):
+    data = r'<script type="application/[^"]*json"[^>]*>(.+?)</script>'
+    for block in re.findall(data, page, re.S):
         json.loads(block)
 
 
