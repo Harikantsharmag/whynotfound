@@ -9,4 +9,4 @@ WhyNotFound finds programs your computer says are not found, explains why in pla
 
 [Try it in your browser](https://harikantsharmag.github.io/whynotfound/)
 
-By [Harikant Sharma](https://harikantsharmag.github.io/)
+By [Harikant Sharma](https://harikant.net/)

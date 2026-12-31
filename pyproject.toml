@@ -28,7 +28,7 @@ dynamic = ["version"]
 Homepage = "https://harikantsharmag.github.io/whynotfound/"
 Source = "https://github.com/Harikantsharmag/whynotfound"
 Issues = "https://github.com/Harikantsharmag/whynotfound/issues"
-Author = "https://harikantsharmag.github.io/"
+Author = "https://harikant.net/"
 
 [project.scripts]
 whynotfound = "whynotfound.cli:main"

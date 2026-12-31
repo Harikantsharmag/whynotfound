@@ -76,7 +76,7 @@ GUIDES = [
 ]
 PERSON_DATA = {
     "@type": "Person", "@id": "https://github.com/Harikantsharmag#person", "name": "Harikant Sharma",
-    "url": "https://harikantsharmag.github.io/",
+    "url": "https://harikant.net/",
     "sameAs": ["https://github.com/Harikantsharmag", "https://www.linkedin.com/in/harikant-sharma-a05b2a240/"],
 }
 

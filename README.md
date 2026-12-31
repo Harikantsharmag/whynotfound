@@ -2,7 +2,7 @@
 
 **Fix “command not found”, “No module named” and “Cannot find module”.** WhyNotFound looks through your whole computer, finds where the program went, tells you in plain English why your terminal can't see it, and gives you the one command that fixes it.
 
-By [Harikant Sharma](https://harikantsharmag.github.io/). Free, open source, no dependencies.
+By [Harikant Sharma](https://harikant.net/). Free, open source, no dependencies.
 
 [**Try it in your browser**](https://harikantsharmag.github.io/whynotfound/) · [Use it](#use-it) · [What it finds](#what-it-finds) · [How it works](#how-it-works)
 
@@ -178,6 +178,6 @@ Longer guides, with a check and a fix for every reason: [command not found](http
 
 **Harikant Sharma** created WhyNotFound to end a problem that developers still have. He studies Information Systems Engineering at Humber in Toronto.
 
-[Portfolio](https://harikantsharmag.github.io/) · [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/) · [GitHub](https://github.com/Harikantsharmag)
+[Portfolio](https://harikant.net/) · [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/) · [GitHub](https://github.com/Harikantsharmag)
 
 [MIT License](LICENSE)
