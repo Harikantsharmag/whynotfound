@@ -1,0 +1,14 @@
+{
+  "name": "whynotfound-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The 3D cabinet on WhyNotFound's website",
+  "author": "Harikant Sharma",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild model/main.js --bundle --minify --format=esm --target=es2021 --legal-comments=none --outfile=app.js"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

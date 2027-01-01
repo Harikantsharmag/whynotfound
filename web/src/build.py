@@ -14,24 +14,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, ROOT]
 
-import art  # noqa: E402
 import causes  # noqa: E402
 
 SITE = "https://harikantsharmag.github.io/whynotfound/"
 CODE = "https://github.com/Harikantsharmag/whynotfound"
-CSS_VERSION = 2
+CSS_VERSION = 3
 
-LOGO = ('<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 16L18 3h22v38H4Z" fill="#FF4F9A"/>'
-        '<path d="M16 24q0-7 7-7t7 6q0 4-5 6-2 1-2 3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
-        '<circle cx="23" cy="37" r="2.5" fill="#fff"/></svg>')
-PERSON = ('<svg viewBox="0 0 70 70" aria-hidden="true"><rect width="70" height="70" rx="8" fill="#fff"/>'
-          '<g transform="translate(28 62) scale(.42)" fill="#12203A"><path d="M-9 -2V-44H9V-2" fill="none" stroke="#12203A" stroke-width="13" stroke-linecap="round"/>'
-          '<path d="M-19 -44V-74Q-19 -92 0 -92T19 -74V-44Z"/><circle cy="-112" r="16"/></g>'
-          '<g class="mybag"><rect x="42" y="38" width="17" height="24" rx="3" fill="#FF4F9A"/><path d="M46 38v-6h9v6" fill="none" stroke="#12203A" stroke-width="3"/></g></svg>')
-PROMPT = ('<svg viewBox="0 0 70 70" aria-hidden="true"><rect width="70" height="70" rx="8" fill="#12203A"/>'
-          '<path d="M15 22l14 13-14 13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
-          '<path class="caret" d="M36 50h19" stroke="#FF4F9A" stroke-width="7" stroke-linecap="round"/></svg>')
-
+STILLS = {
+    "start": ("start", "A white cabinet with a screen on top. The screen says: pytest, not found. Below it are eight folders. A pink cable leads to folder 2, but the pink box with the program is in folder 7."),
+    "turn": ("your-turn", "The doors of the folders are closed. Three were opened, and the pink box wasn’t there. The screen says: not found."),
+    "tool": ("the-tool", "All eight folders are open. The pink cable now leads to folder 7, where the pink box is. The screen says: it works."),
+    "reasons": ("reasons", "The back of the cabinet has a lamp for each of the 26 reasons. The one that says “Folder isn’t listed” is lit."),
+    "end": ("end", "The cabinet in daylight. The pink cable leads to the pink box, and the screen says: it works."),
+}
+# Which of the 26 lamps belongs to each answer of the tool. The order is the one in causes.py.
+LAMPS = {"not-on-path": 0, "in-project": 3, "other-name": 7, "typing-mistake": 10, "other-python": 13, "different-name": 16,
+         "removed-from-python": 19, "not-installed-yet": 21, "capital-letters": 24}
+EXAMPLES = (0, 1, 2, 6)
 GET = {
     "unix": ["curl -LO https://harikantsharmag.github.io/whynotfound/whynotfound.pyz", "python3 whynotfound.pyz pytest"],
     "win": ["iwr https://harikantsharmag.github.io/whynotfound/whynotfound.pyz -OutFile whynotfound.pyz", "py whynotfound.pyz pytest"],
@@ -81,22 +80,6 @@ PERSON_DATA = {
 }
 
 
-def flaps(text, width):
-    return "".join(f'<i class="flap">{html.escape(c) if c != " " else ""}</i>' for c in text.upper().ljust(width))
-
-
-def number(text):
-    return f'<span class="hide">{text} </span><span class="flaps" aria-hidden="true">{flaps(text.rjust(11), 11)}</span>'
-
-
-def board():
-    head = "<tr><th>Your suitcase</th><th>You wait at</th><th>It is on</th></tr>"
-    rows = [("git", 1, 1), ("pytest", 2, 4), ("npm", 3, 3)]
-    return "<table>" + head + "".join(
-        f'<tr{" class=hot" if a != b else ""}><td>{flaps(name, 8)}</td><td>{flaps(f"belt {a}", 6)}</td>'
-        f'<td>{flaps(f"belt {b}", 6)}</td></tr>' for name, a, b in rows) + "</table>"
-
-
 def marked(text):
     """Turn `x` into <code>x</code>."""
     return re.sub(r"`(.+?)`", r"<code>\1</code>", html.escape(text, quote=False))
@@ -105,7 +88,7 @@ def marked(text):
 def command(text):
     shown = re.sub(r"(?<=[\w])/(?=\w)", "/<wbr>", html.escape(text))  # break long links after a slash
     return (f'<div class="cmd"><code>{shown}</code>'
-            f'<button type="button" class="js" data-copy="{html.escape(text)}"><span>Copy</span></button></div>')
+            f'<button type="button" data-copy="{html.escape(text)}">Copy</button></div>')
 
 
 def print_answer(answer):
@@ -125,8 +108,17 @@ def print_answer(answer):
     return "\n".join(out)
 
 
-def checks(items):
-    return "".join(f'<li class="{state}"><i></i><span>{html.escape(a)}</span><em>{html.escape(b)}</em></li>' for a, b, state in items)
+def still(key, up="", eager=False):
+    name, alt = STILLS[key]
+    load = 'fetchpriority="low"' if eager else 'loading="lazy"'
+    return (f'<picture class="still"><source media="(max-aspect-ratio: 19/20)" srcset="{up}web/stills/{name}-tall.webp">'
+            f'<img {load} src="{up}web/stills/{name}.webp" width="1600" height="1000" alt="{alt}"></picture>')
+
+
+def footer():
+    return ('<footer class="foot"><div class="wrap"><p>© 2026 Harikant Sharma, Bachelor of Engineering (Honours) student at Humber Polytechnic '
+            '(formerly Humber College), Toronto. <a href="https://www.linkedin.com/in/harikant-sharma-a05b2a240/">LinkedIn</a></p>'
+            '<button type="button" class="link only3d" id="motion" aria-pressed="false">Pause motion</button></div></footer>')
 
 
 def reason_list(reasons):
@@ -141,7 +133,7 @@ def cause_columns():
     groups = [("Commands", "command-not-found", [causes.COMMANDS[:half], causes.COMMANDS[half:]]),
               ("Python", "no-module-named", [causes.PYTHON]), ("Node.js", "cannot-find-module", [causes.NODE])]
     return "".join(
-        f'<div><h3><a href="{path}/">{name}</a><span>{sum(map(len, lists))}</span></h3>'
+        f'<div><h4><a href="{path}/">{name}</a>, {sum(map(len, lists))} reasons</h4>'
         f'<div class="lists">{"".join(map(reason_list, lists))}</div></div>' for name, path, lists in groups)
 
 
@@ -150,11 +142,12 @@ def head(up=""):
         '<meta property="og:type" content="website">\n<meta property="og:site_name" content="WhyNotFound">\n'
         '{{social}}'
         f'<meta property="og:image" content="{SITE}web/link-preview.png">\n<meta property="og:image:width" content="1280">\n'
-        '<meta property="og:image:height" content="640">\n<meta property="og:image:alt" content="A baggage hall. The pink suitcase is on a belt that is not on the list.">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#DCE8F2">\n'
+        '<meta property="og:image:height" content="640">\n<meta property="og:image:alt" content="A white cabinet with eight folders. A pink cable leads to the folder with the pink box, and the screen says: it works.">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#030a30">\n'
         f'<link rel="icon" href="{up}web/icon.svg" type="image/svg+xml">\n'
-        f'<link rel="preload" href="{up}web/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>\n'
-        f'<link rel="stylesheet" href="{up}web/site.css?v={CSS_VERSION}">')
+        f'<link rel="preload" href="{up}web/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>\n'
+        f'<link rel="stylesheet" href="{up}web/site.css?v={CSS_VERSION}">\n'
+        f'<script src="{up}web/start.js?v=1"></script>')
 
 
 def social(title, description, url):
@@ -197,20 +190,23 @@ def home_page():
             for q, a in FAQ]},
         PERSON_DATA]}
     short = [d["error"].split(": ", 1)[1] for d in demos]
+    demos = [dict(error=d["error"], answer=d["answer"], reason=LAMPS[d["answer"]["code"]]) for d in demos]
+
+    def buttons(numbers):
+        return "".join(f'<button type="button" data-demo="{i}" aria-pressed="{"true" if i == 0 else "false"}">{html.escape(short[i])}</button>' for i in numbers)
+
     return fill(page, {
         "head": head().replace("{{social}}", social(title, description, SITE)), "jsonld": json.dumps(data, ensure_ascii=False),
-        "site": SITE, "logo": LOGO, "icon_person": PERSON, "icon_code": PROMPT, "hall": art.hall(), "board": board(),
-        "story": art.story_svg(), **{f"stop{i}": art.stop_svg(i) for i in range(4)},
-        "n1": number("101,000,000"), "n2": number("63,888"), "n3": number("48,969"),
-        "chips": "".join(f'<button type="button" data-demo="{i}" aria-pressed="{"true" if i == 0 else "false"}">{html.escape(s)}</button>' for i, s in enumerate(short[:4])),
+        "site": SITE, **{f"still_{key}": still(key, eager=key == "start") for key in STILLS}, "footer": footer(),
+        "folders": "".join(f'<button type="button" aria-label="Folder {i}">{i}</button>' for i in range(1, 9)),
+        "examples": buttons(EXAMPLES), "chips": buttons(range(len(demos))),
+        "first_reason": f'<b>{html.escape(first["answer"]["headline"])}</b>{html.escape(first["answer"]["why"])}',
         "first_error": html.escape(first["error"]), "first_answer": print_answer(first["answer"]),
-        "first_checks": checks(first["checks"]), "xray": art.xray([b[0] for b in first["bags"]], 3),
         **{f"get_{os_name}": "".join(map(command, GET[os_name])) for os_name in GET},
         "help_unix": command("python3 whynotfound.pyz helper on"), "help_win": command("py whynotfound.pyz helper on"),
         "count": len(causes.COMMANDS + causes.PYTHON + causes.NODE), "causes": cause_columns(),
         "files": "".join(f'<tr><th scope="row"><a href="{CODE}/blob/main/whynotfound/{a}">{a}</a></th><td>{b}</td></tr>' for a, b in FILES),
         "faq": "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(FAQ)),
-        "goodbye": art.goodbye(), "curtain": "<i></i>" * 12,
         "demos": json.dumps(demos, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
     })
 
@@ -222,7 +218,7 @@ def slug(title):
 def guide_page(guide):
     others = " ".join(f'<a href="../{g["path"]}/">{g["tag"]}</a>' for g in GUIDES if g is not guide)
     reasons = "".join(
-        f'<section class="reason" id="{slug(t)}"><h2>{html.escape(t, quote=False)}</h2><p>{marked(why)}</p>'
+        f'<section class="reason" id="{slug(t)}"><h3>{html.escape(t, quote=False)}</h3><p>{marked(why)}</p>'
         f"<dl><div><dt>Check</dt><dd>{marked(check)}</dd></div><div><dt>Fix</dt><dd>{marked(fix)}</dd></div></dl></section>"
         for t, why, check, fix in guide["reasons"])
     url = SITE + guide["path"] + "/"
@@ -237,7 +233,7 @@ def guide_page(guide):
     return fill(read("guide.html"), {
         "head": head("../").replace("{{social}}", social(guide["title"], guide["description"], url)),
         "title": html.escape(guide["title"]), "description": html.escape(guide["description"]), "site": SITE,
-        "path": guide["path"], "jsonld": json.dumps(data, ensure_ascii=False), "logo": LOGO, "h1": guide["h1"], "intro": guide["intro"],
+        "path": guide["path"], "jsonld": json.dumps(data, ensure_ascii=False), "still": still("start", "../", True), "footer": footer(), "number": len(guide["reasons"]), "h1": guide["h1"], "intro": guide["intro"],
         "commands": command(GET["unix"][0]) + command(f"python3 whynotfound.pyz {guide['example']}"),
         "toc": "".join(f'<li><a href="#{slug(t)}">{html.escape(t, quote=False)}</a></li>' for t, *_ in guide["reasons"]),
         "reasons": reasons, "others": others,
@@ -247,7 +243,7 @@ def guide_page(guide):
 def sitemap():
     pages = [SITE] + [SITE + g["path"] + "/" for g in GUIDES]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join(f"<url><loc>{p}</loc><lastmod>2026-12-29</lastmod></url>\n" for p in pages) + "</urlset>\n")
+            + "".join(f"<url><loc>{p}</loc><lastmod>2026-12-31</lastmod></url>\n" for p in pages) + "</urlset>\n")
 
 
 def version():

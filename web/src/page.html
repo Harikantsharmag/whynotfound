@@ -3,107 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fix “command not found” and “No module named” | WhyNotFound by Harikant Sharma</title>
-<meta name="description" content="WhyNotFound finds programs your computer says are not found, explains why in plain English, and fixes your PATH. A free tool for Python, Node.js and any terminal, by Harikant Sharma.">
+<title>Fix “command not found” | WhyNotFound by Harikant Sharma</title>
+<meta name="description" content="WhyNotFound finds the program your computer calls “not found”, explains why and fixes it. A free Python tool by Harikant Sharma of Humber Polytechnic, Toronto.">
 <meta name="author" content="Harikant Sharma">
 <link rel="canonical" href="{{site}}">
 {{head}}
+<script type="module" src="web/page.js?v=1"></script>
+<script type="module" src="web/app.js?v=1"></script>
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header>
-<a class="logo" href="./">{{logo}}WhyNotFound</a>
+<body class="home">
+<a class="skip" href="#your-turn">Skip to the first step</a>
+<div class="stage" aria-hidden="true"><canvas></canvas></div>
+
+<header class="bar">
+  <a class="me" href="https://harikant.net/">Harikant Sharma</a>
+  <nav class="steps" aria-label="Main">
+    <a href="#your-turn" data-at="1">Your turn</a>
+    <a href="#the-tool" data-at="2">What it does</a>
+    <a href="#reasons" data-at="3">26 reasons</a>
+    <a href="#developers">For developers</a>
+  </nav>
 </header>
-<main id="main">
-<section class="hero" aria-label="WhyNotFound">
-<div class="pitch"><h1>It’s installed. Your computer is waiting at the wrong belt.</h1>
-<p>WhyNotFound is a free tool that finds the programs your computer calls “not found”, and shows it where to look.</p></div>
-<div class="doors">
-<a class="door" href="#everyone">{{icon_person}}<div><b>I don’t write code</b><span>Get the idea in one minute, with suitcases</span></div></a>
-<a class="door dev" href="#developers">{{icon_code}}<div><b>I’m a developer</b><span>Paste your error and see how it’s solved</span></div></a>
-</div>
-{{hall}}
-<div class="board" aria-hidden="true">{{board}}</div>
-<button class="stopbtn js" type="button" aria-pressed="false">Stop the belts</button>
+
+<main>
+<section class="part hero" id="everyone">
+  {{still_start}}
+  <div class="hold"><div class="copy">
+    <h1><span class="plate">WhyNotFound</span> It’s installed. So why does the computer say “not found”?</h1>
+    <p class="lead">You install a program, here pytest, and type its name. The computer answers “command not found”. Nothing is broken. It’s looking in the wrong folder.</p>
+    <p class="look">WhyNotFound is a free tool by Harikant Sharma. It finds the program, tells you why the computer missed it, and fixes it.</p>
+    <p class="go"><a class="btn" href="#your-turn">Try to find it yourself</a> <a href="#developers">I’m a developer</a></p>
+  </div></div>
 </section>
 
-<section class="story" id="everyone" aria-labelledby="everyone-title">
-{{story}}
-<h2 id="everyone-title" tabindex="-1">The one-minute version</h2>
-<div class="stop s1" data-stop="1">{{stop0}}<h3>You install a program</h3><p>That’s a suitcase arriving. It’s here, and nothing is broken.</p></div>
-<div class="stop s2" data-stop="2">{{stop1}}<h3>Your computer checks a short list of belts</h3><p>It only looks where it was told to look. Developers call that list the <i>PATH</i>.</p></div>
-<div class="stop s3" data-stop="3">{{stop2}}<h3>This belt isn’t on the list</h3><p>So the computer says “not found”, even though the suitcase is right there.</p></div>
-<div class="stop s4" data-stop="4">{{stop3}}<h3>WhyNotFound checks every belt</h3><p>It finds the suitcase, tells you in plain words why it was missed, and can add the belt to the list. The next one is found too.</p></div>
+<section class="part turn" aria-labelledby="h-turn">
+  <span class="mark" id="your-turn"></span>
+  {{still_turn}}
+  <div class="hold"><div class="copy">
+    <h2 id="h-turn">Your turn. Which folder is it in?</h2>
+    <p class="lead only3d" id="say" aria-live="polite">The pink box is the program you installed. It’s behind one of these doors. Tap a folder to plug the cable in there.</p>
+    <p class="lead onlystill">The pink box is the program you installed. You can’t see which folder it’s in, so you try one after another.</p>
+    <div class="choices folders only3d" role="group" aria-label="Plug the cable into a folder">{{folders}}</div>
+    <p class="go only3d"><button type="button" class="link" id="show">Show me</button><button type="button" class="btn" id="again" hidden>Hide it again</button></p>
+  </div></div>
 </section>
 
-<section class="proof">
-<div><h2>It happens to a lot of people</h2><p>Counted on Stack Overflow and GitHub in December 2026, before anything was built.</p></div>
-<div class="nums">
-<p class="num">{{n1}}<span>views on 150 Stack Overflow questions about it</span></p>
-<p class="num">{{n2}}<span>GitHub issues in 2026 that say “command not found”</span></p>
-<p class="num">{{n3}}<span>GitHub issues in 2026 that say “No module named”</span></p>
-</div>
+<section class="part find" aria-labelledby="h-find">
+  <span class="mark" id="the-tool"></span>
+  {{still_tool}}
+  <div class="hold"><div class="copy">
+    <h2 id="h-find">WhyNotFound looks in every folder, and then fixes it.</h2>
+    <p class="lead">It opens every door and finds the program. Then it says in plain words why the computer missed it, and connects the two.</p>
+    <p class="look">It works on Windows, Mac and Linux. It asks before it changes anything, and one command takes the change back.</p>
+  </div></div>
 </section>
 
-<section class="me">
-<div><h2>Who made it</h2>
-<p>Harikant Sharma created WhyNotFound. His goal was to find a problem developers still have, and end it.</p>
-<p>He also wanted every developer to be able to read it. So the tool is small, and each file starts by saying what it does.</p>
-<p>He studies Information Systems Engineering at Humber and is looking for IT support and early-career developer roles. <a href="https://harikant.net/">See his other projects</a>.</p></div>
-<div><h2>Why it’s like IT support</h2>
-<ul>
-<li><b>Listen to the symptom.</b> “Not found” is what people report. It’s rarely the cause.</li>
-<li><b>Check before you change.</b> The tool looks everywhere before it suggests anything.</li>
-<li><b>Explain it simply.</b> Every answer says what happened and why.</li>
-<li><b>Leave a way back.</b> Each change can be undone with one command.</li>
-</ul></div>
+<section class="part reasons" aria-labelledby="h-reasons">
+  <span class="mark" id="reasons"></span>
+  {{still_reasons}}
+  <div class="hold"><div class="copy">
+    <h2 id="h-reasons">A wrong folder is one reason. There are {{count}}.</h2>
+    <p class="lead">“Not found” never says what really went wrong, so people try one answer after another. WhyNotFound checks all {{count}} and lights up yours.</p>
+    <p class="look js-only">Pick an error that programmers see:</p>
+    <div class="choices examples" role="group" aria-label="Example errors">{{examples}}</div>
+    <p class="look answer" aria-live="polite">{{first_reason}}</p>
+  </div></div>
 </section>
 
-<section class="devs" id="developers" aria-labelledby="developers-title">
-<h2 id="developers-title" tabindex="-1">Paste the error. See where it went.</h2>
-<p class="lead">This is a simulation in your browser, using a pretend computer. The answers were printed by the real tool.</p>
-<div class="chips js" role="group" aria-label="Example errors"><span>Try one:</span>{{chips}}</div>
-<div class="try">
-<div class="term">
-<form class="ask js"><label class="hide" for="error">Your error message</label><input id="error" value="{{first_error}}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="600"><button type="submit">Find it</button></form>
-<div class="ask nojs"><span>{{first_error}}</span></div>
-<pre id="answer" aria-live="polite">{{first_answer}}</pre>
-</div>
-<div class="scan"><h3>Looking in every place</h3>{{xray}}<ul class="steps" id="checks">{{first_checks}}</ul></div>
-</div>
-<div class="get">
-<div><h2>Use it now</h2>
-<div class="os js" role="group" aria-label="Your computer"><button type="button" aria-pressed="true" data-os="unix">Mac or Linux</button><button type="button" aria-pressed="false" data-os="win">Windows</button><i></i></div>
-<p>One file, nothing to install. It needs Python 3.8 or newer.</p>
-<div data-for="unix">{{get_unix}}</div><div data-for="win">{{get_win}}</div></div>
-<div><h2>Never look it up again</h2><p>Switch the helper on once. After that, your terminal explains the error the moment it happens.</p>
-<div data-for="unix">{{help_unix}}</div><div data-for="win">{{help_win}}</div>
-<p>Works in zsh, bash, fish and PowerShell.</p></div>
-</div>
-<div class="causes"><h2>{{count}} reasons, one tool</h2><p>Open one to see how to check it and fix it by hand.</p>
-<div class="cols">{{causes}}</div></div>
+<section class="part end" aria-labelledby="h-end">
+  <span class="mark" id="who"></span>
+  {{still_end}}
+  <div class="hold"><div class="copy">
+    <h2 id="h-end">It works. This is IT support, turned into a tool.</h2>
+    <p class="lead">Listen to the problem. Check before you change anything. Explain it simply. Leave a way back.</p>
+    <p class="look">Harikant Sharma created WhyNotFound. His goal was to find a problem developers still have, and end it. He studies Information Systems Engineering at Humber Polytechnic in Toronto and is looking for IT support and early-career developer roles.</p>
+    <p class="go"><a class="btn" href="https://harikant.net/">See his other projects</a> <a href="#get">Get the tool</a></p>
+  </div></div>
 </section>
 
-<section class="safe"><h2>It looks at everything and touches almost nothing</h2>
-<dl>
-<div><dt>It never installs packages</dt><dd>A wrong guess could install a copycat. It shows the command, and you decide.</dd></div>
-<div><dt>It never runs your script again</dt><dd>It reads the imports in the file instead.</dd></div>
-<div><dt>It sends nothing</dt><dd>No account, no internet, no tracking. It has no other packages inside.</dd></div>
-<div><dt>It can take every change back</dt><dd><code>whynotfound undo</code> removes only the lines it added.</dd></div>
-</dl></section>
+<section class="deep" id="developers" aria-labelledby="h-dev"><div class="wrap">
+  <h2 id="h-dev" tabindex="-1">For developers: paste your error</h2>
+  <p class="sub">This is a simulation with a pretend computer. The answers to the examples were printed by the real tool.</p>
+  <div class="choices chips" role="group" aria-label="Example errors">{{chips}}</div>
+  <div class="term">
+    <form class="ask"><label class="hide" for="error">Your error message</label><input id="error" value="{{first_error}}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="600"><button type="submit" class="btn">Find it</button></form>
+    <div id="answer" aria-live="polite">{{first_answer}}</div>
+  </div>
 
-<section class="eng">
-<div><h2>Small enough to read</h2>
-<table><tbody>{{files}}</tbody></table></div>
-<div><h2>Questions</h2>{{faq}}</div>
-</section>
+  <div class="block two" id="get">
+    <div><h3>Use it now</h3><p>One file, nothing to install. It needs Python 3.8 or newer.</p>
+      <div class="choices" role="group" aria-label="Your computer"><button type="button" aria-pressed="true" data-os="unix">Mac or Linux</button><button type="button" aria-pressed="false" data-os="win">Windows</button></div>
+      <div data-for="unix">{{get_unix}}</div><div data-for="win">{{get_win}}</div></div>
+    <div><h3>Never look it up again</h3><p>Switch the helper on once. After that, your terminal explains the error the moment it happens. It works in zsh, bash, fish and PowerShell.</p>
+      <div data-for="unix">{{help_unix}}</div><div data-for="win">{{help_win}}</div></div>
+  </div>
+
+  <div class="block"><h3>All {{count}} reasons</h3><p>Open one to see how to check it and fix it by hand.</p>
+    <div class="groups">{{causes}}</div></div>
+
+  <div class="block"><h3>It happens to a lot of people</h3><p>Counted on Stack Overflow and GitHub in December 2026, before anything was built.</p>
+    <div class="nums"><p><b>101,000,000</b> views on 150 Stack Overflow questions about it</p><p><b>63,888</b> GitHub issues in 2026 that say “command not found”</p><p><b>48,969</b> GitHub issues in 2026 that say “No module named”</p></div></div>
+
+  <div class="block"><h3>It looks at everything and touches almost nothing</h3>
+    <dl class="safe">
+      <div><dt>It never installs packages</dt><dd>A wrong guess could install a copycat. It shows the command, and you decide.</dd></div>
+      <div><dt>It never runs your script again</dt><dd>It reads the imports in the file instead.</dd></div>
+      <div><dt>It sends nothing</dt><dd>No account, no internet, no tracking. It has no other packages inside.</dd></div>
+      <div><dt>It can take every change back</dt><dd><code>whynotfound undo</code> removes only the lines it added.</dd></div>
+    </dl></div>
+
+  <div class="block two">
+    <div><h3>Small enough to read</h3><p>He wanted every developer to be able to read it, so each file starts by saying what it does.</p>
+      <table><tbody>{{files}}</tbody></table>
+      <p class="go"><a href="https://github.com/Harikantsharmag/whynotfound">See the code on GitHub</a></p></div>
+    <div class="faq"><h3>Questions</h3>{{faq}}</div>
+  </div>
+</div></section>
 </main>
-<footer>{{goodbye}}
-<div><h2>Found it.</h2><p>WhyNotFound, by Harikant Sharma. Free and open source.</p>
-<nav aria-label="Links"><a href="https://github.com/Harikantsharmag/whynotfound">See the code</a><a href="https://www.linkedin.com/in/harikant-sharma-a05b2a240/">LinkedIn</a><a href="https://harikant.net/">More projects</a></nav></div></footer>
-<div class="curtain" aria-hidden="true">{{curtain}}</div>
+{{footer}}
 <script type="application/json" id="demos">{{demos}}</script>
-<script type="module" src="web/site.js?v=1"></script>
 </body>
 </html>

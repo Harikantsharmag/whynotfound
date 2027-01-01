@@ -6,7 +6,7 @@ By [Harikant Sharma](https://harikant.net/). Free, open source, no dependencies.
 
 [**Try it in your browser**](https://harikantsharmag.github.io/whynotfound/) · [Use it](#use-it) · [What it finds](#what-it-finds) · [How it works](#how-it-works)
 
-[![A baggage hall: the pink suitcase is on a belt that is not on the list](web/link-preview.png)](https://harikantsharmag.github.io/whynotfound/)
+[![A white cabinet with eight folders. A pink cable leads to the folder with the pink box, and the screen says: it works](web/link-preview.png)](https://harikantsharmag.github.io/whynotfound/)
 
 [![Tests](https://github.com/Harikantsharmag/whynotfound/actions/workflows/ci.yml/badge.svg)](https://github.com/Harikantsharmag/whynotfound/actions/workflows/ci.yml)
 
@@ -158,7 +158,7 @@ python3 -m pip install pytest
 python3 -m pytest
 ```
 
-The website is built by [`web/src/build.py`](web/src/build.py). The answers in its demo are printed by the real tool.
+The website is built by [`web/src/build.py`](web/src/build.py). Its 3D cabinet is in [`web/model`](web/model) and uses three.js (`cd web && npm install && npm run build`). The answers in its demo are printed by the real tool.
 
 The tests build a pretend computer in a temporary folder, with real Python environments, and run on Linux, macOS and Windows.
 
@@ -176,7 +176,7 @@ Longer guides, with a check and a fix for every reason: [command not found](http
 
 ## Who made it
 
-**Harikant Sharma** created WhyNotFound to end a problem that developers still have. He studies Information Systems Engineering at Humber in Toronto.
+**Harikant Sharma** created WhyNotFound to end a problem that developers still have. He studies Information Systems Engineering at Humber Polytechnic in Toronto.
 
 [Portfolio](https://harikant.net/) · [LinkedIn](https://www.linkedin.com/in/harikant-sharma-a05b2a240/) · [GitHub](https://github.com/Harikantsharmag)
 

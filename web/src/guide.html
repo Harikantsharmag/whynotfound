@@ -8,18 +8,24 @@
 <meta name="author" content="Harikant Sharma">
 <link rel="canonical" href="{{site}}{{path}}/">
 {{head}}
+<script type="module" src="../web/page.js?v=1"></script>
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body class="guide">
 <a class="skip" href="#main">Skip to the content</a>
-<header><a class="logo" href="../">{{logo}}WhyNotFound</a></header>
+<header class="bar">
+  <a class="me" href="https://harikant.net/">Harikant Sharma</a>
+  <nav class="steps" aria-label="Main"><a href="../">WhyNotFound</a>{{others}}</nav>
+</header>
 <main id="main">
-<div class="ghead"><div><h1>{{h1}}</h1><p>{{intro}}</p></div></div>
-<section class="quick"><h2>The quick way</h2><p>WhyNotFound is one file. It checks every reason on this page for you, and tells you which one is yours.</p>{{commands}}<p><a href="../#developers">Try it in your browser first</a></p></section>
-<ol class="toc">{{toc}}</ol>
-{{reasons}}
-<section class="next"><h2>A different error?</h2><p>{{others}}</p><p>By <a href="https://harikant.net/">Harikant Sharma</a>. <a href="https://github.com/Harikantsharmag/whynotfound/issues/new">Report a reason that is missing</a>.</p></section>
+<div class="top">{{still}}<div class="copy"><h1><span class="plate">WhyNotFound</span> {{h1}}</h1><p class="lead">{{intro}}</p></div></div>
+<div class="deep"><div class="wrap">
+  <section class="quick"><h2>The quick way</h2><p class="sub">WhyNotFound is one file. It checks every reason on this page for you, and tells you which one is yours.</p>{{commands}}<p class="go"><a href="../#developers">Try it in your browser first</a></p></section>
+  <section class="block"><h2>{{number}} reasons, one by one</h2><ol class="toc">{{toc}}</ol></section>
+  <div class="reasonlist">{{reasons}}</div>
+  <section class="block"><h2>A different error?</h2><p class="go">{{others}}</p><p>By <a href="https://harikant.net/">Harikant Sharma</a>. <a href="https://github.com/Harikantsharmag/whynotfound/issues/new">Report a reason that is missing</a>.</p></section>
+</div></div>
 </main>
-<script type="module" src="../web/site.js?v=1"></script>
+{{footer}}
 </body>
 </html>
