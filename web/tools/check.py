@@ -37,7 +37,10 @@ with sync_playwright() as p:
                 bad += 1
             if view == "still":
                 for guide in ("command-not-found", "no-module-named", "cannot-find-module"):
-                    pg.goto(f"{address}{guide}/?view=still")
+                    pg.goto(f"{address}{guide}/?view=3d")  # a computer with a graphics card must see the picture too
+                    if not pg.evaluate("document.querySelector('.still').offsetHeight > 200 && getComputedStyle(document.querySelector('.copy')).opacity === '1'"):
+                        print(w, h, guide, "is empty at the top")
+                        bad += 1
                     wide = pg.evaluate("document.documentElement.scrollWidth")
                     if wide > w or errors:
                         print(w, h, guide, "sideways", wide, errors)

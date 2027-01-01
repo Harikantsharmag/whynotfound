@@ -147,7 +147,7 @@ def head(up=""):
         f'<link rel="icon" href="{up}web/icon.svg" type="image/svg+xml">\n'
         f'<link rel="preload" href="{up}web/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>\n'
         f'<link rel="stylesheet" href="{up}web/site.css?v={CSS_VERSION}">\n'
-        f'<script src="{up}web/start.js?v=1"></script>')
+        f'<script src="{up}web/start.js?v=2"{" data-page=guide" if up else ""}></script>')
 
 
 def social(title, description, url):

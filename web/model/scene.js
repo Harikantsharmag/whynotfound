@@ -38,7 +38,8 @@ export async function createScene(canvas, { level, onFrame = () => {} }) {
     Object.assign(game, { place: next, tries: [], over: false });
   }
   function showGame() {
-    place = game.place; shineTo = game.over ? 1 : 0; dark();
+    shineTo = game.over ? 1 : 0; dark();
+    if (game.tries.length) place = game.place; else after(0.45, () => { place = game.place; }); // it moves when nobody can see it
     doors.forEach((d, i) => { d.to = game.tries.includes(i) ? 1 : 0; });
     game.tries.forEach((i) => led(i, i === game.place ? GREEN : RED, 1));
     connect(game.tries.length ? game.tries[game.tries.length - 1] : PARK);
@@ -156,7 +157,7 @@ export async function createScene(canvas, { level, onFrame = () => {} }) {
     look(i) {
       if (game.over) return true;
       if (!game.tries.includes(i)) game.tries.push(i);
-      connect(i, 0.8); tasks = [];
+      connect(i, 0.8); tasks = []; place = game.place;
       after(0.8, () => { doors[i].to = 1; led(i, i === game.place ? GREEN : RED, 1); if (i === game.place) { shineTo = 1; hop = time + 0.2; } box.say('pytest', i === game.place ? 'It works' : 'Not found', i === game.place ? GREEN : RED, i === game.place ? `Found in folder ${i + 1}` : `Looked in ${game.tries.length} of 8 folders`); });
       if (i === game.place) game.over = true;
       return game.over;

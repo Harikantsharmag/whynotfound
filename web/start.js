@@ -11,5 +11,6 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) can = false;
   if (/[?&]view=still/.test(q)) can = false;
   if (/[?&]view=3d/.test(q)) can = true;
+  if (document.currentScript.dataset.page === 'guide') can = false; // the guides only have a picture
   if (can) root.classList.add('live', 'loading');
 })();
