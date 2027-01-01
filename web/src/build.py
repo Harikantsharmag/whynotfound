@@ -18,7 +18,7 @@ import causes  # noqa: E402
 
 SITE = "https://harikantsharmag.github.io/whynotfound/"
 CODE = "https://github.com/Harikantsharmag/whynotfound"
-CSS_VERSION = 3
+CSS_VERSION = 4
 
 STILLS = {
     "start": ("start", "A white cabinet with a screen on top. The screen says: pytest, not found. Below it are eight folders. A pink cable leads to folder 2, but the pink box with the program is in folder 7."),
